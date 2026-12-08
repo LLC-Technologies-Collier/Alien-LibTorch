@@ -1,0 +1,22 @@
+{
+   "args" : [
+      "root",
+      "_alien",
+      "meta_prop",
+      {}
+   ],
+   "install" : {
+      "download_rule" : "warn",
+      "mm" : {
+         "distname" : "Alien-LibTorch"
+      },
+      "patch" : null,
+      "root" : "/usr/local/google/home/cjac/src/github/c9h/PDL/Alien-LibTorch/_alien",
+      "stage" : "/usr/local/google/home/cjac/src/github/c9h/PDL/Alien-LibTorch/blib/lib/auto/share/dist/Alien-LibTorch"
+   },
+   "plugin_instance" : {},
+   "runtime" : {
+      "alien_build_version" : "2.88",
+      "install_type" : "share"
+   }
+}
