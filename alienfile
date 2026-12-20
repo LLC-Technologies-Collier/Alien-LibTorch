@@ -11,6 +11,24 @@ sub _detect_accel {
         my ($maj, $min) = ($1, $2);
         return 'cu134' if $maj > 13 || ($maj == 13 && $min >= 4);
         return 'cu132' if $maj == 13 && $min >= 2;
+        return 'cu130' if $maj == 13;
+        return 'cu128' if $maj == 12 && $min >= 8;
+        return 'cu126' if $maj == 12 && $min >= 6;
+        return 'cu124' if $maj == 12 && $min >= 4;
+        return 'cu121' if $maj == 12 && $min >= 1;
+        return 'cu118' if $maj == 11 && $min >= 8;
+    }
+    if ($^O eq 'linux' && (-d '/opt/rocm' || system('which rocminfo >/dev/null 2>&1') == 0)) {
+        my $rver = '';
+        if (-f '/opt/rocm/.info/version') {
+            if (open my $fh, '<', '/opt/rocm/.info/version') {
+                $rver = <$fh> // '';
+                close $fh;
+            }
+        }
+        return 'rocm6.4' if $rver =~ /^6\.4/;
+        return 'rocm6.3' if $rver =~ /^6\.3/;
+        return 'rocm6.2';
     }
     return 'cpu';
 }
@@ -53,7 +71,11 @@ sub _extra_accel_libs {
     if (glob(File::Spec->catfile($libdir, '*torch_hip*'))) {
         push @extra, '-ltorch_hip', '-lc10_hip';
     }
-    return @extra ? ' ' . join(' ', @extra) : '';
+    return '' unless @extra;
+    my $joined = join(' ', @extra);
+    return $^O eq 'linux'
+        ? " -Wl,--no-as-needed $joined -Wl,--as-needed"
+        : " $joined";
 }
 
 probe sub {
