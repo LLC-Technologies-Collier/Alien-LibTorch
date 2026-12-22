@@ -6,8 +6,9 @@ my $TORCH_VER = $ENV{ALIEN_LIBTORCH_VERSION} || '2.15.0';
 sub _detect_accel {
     return $ENV{ALIEN_LIBTORCH_ACCEL} if $ENV{ALIEN_LIBTORCH_ACCEL};
     return 'cpu' if $^O eq 'darwin'; # macOS arm64 archive includes MPS (Metal)
-    my $smi = `nvidia-smi 2>/dev/null`;
-    if (defined $smi && $smi =~ /CUDA Version:\s*(\d+)\.(\d+)/) {
+    my $null = $^O eq 'MSWin32' ? 'NUL' : '/dev/null';
+    my $smi = `nvidia-smi 2>$null`;
+    if (defined $smi && $smi =~ /CUDA(?:\s+UMD)?\s+Version:\s*(\d+)\.(\d+)/) {
         my ($maj, $min) = ($1, $2);
         return 'cu134' if $maj > 13 || ($maj == 13 && $min >= 4);
         return 'cu132' if $maj == 13 && $min >= 2;
