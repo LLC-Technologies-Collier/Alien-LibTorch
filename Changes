@@ -1,6 +1,6 @@
 Revision history for Alien-LibTorch
 
-{{$NEXT}}
+0.005  2026-12-24
     - docs/build(win32): add MSWin32 build support, README instructions, and CI workflow
     - Fix MSWin32 nvidia-smi stderr redirect and CUDA UMD Version parsing
     - chore: apply PDLPorters review hygiene (tests, pdldoc_add, ndarray wording, CI)
